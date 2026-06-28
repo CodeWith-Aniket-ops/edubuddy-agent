@@ -1,0 +1,56 @@
+[0:00 — HOOK]
+Hello everyone. Today, I'm excited to present EduBuddy, an intelligent learning assistant designed to help students obtain high-quality, customized lesson plans and interactive quizzes, while strictly protecting academic integrity and student privacy.
+
+(pause)
+
+[0:20 — WHAT IT IS]
+EduBuddy is built on the Google ADK 2.0 framework and belongs to the "Agents for Good" track. It provides an adaptive educational companion that guides students through topics step-by-step, rather than just completing their homework for them.
+
+(pause)
+
+[0:40 — SHOW THE BANNER]
+(show assets/cover_page_banner.png)
+As you can see on the banner, EduBuddy is built on three core pillars: personalized learning, secure guardrails, and adaptive multi-agent orchestration. It is designed to be a complete, safe learning hub.
+
+(pause)
+
+[1:00 — ARCHITECTURE]
+(show assets/architecture_diagram.png)
+Let's walk through the architecture of how a student's request is handled.
+First, every query enters the Security Checkpoint node. This node automatically scrubs personal information like phone numbers or student IDs, checks for prompt injection, and verifies that the request doesn't violate academic honesty.
+If the input is safe, it routes to our Orchestrator node. The Orchestrator agent uses two specialized tools called planner_tool and quiz_tool.
+These tools invoke two sub-agents: the study_planner_agent, which drafts the lesson outline, and the quiz_generator_agent, which designs the assessment questions.
+Both sub-agents use our local Model Context Protocol, or MCP server, to retrieve curated web resource recommendations and save the plans locally.
+Once the material is drafted, the workflow reaches the Approval Gate. Here, it pauses and uses a RequestInput interrupt, waiting for a human teacher or student to review and approve the draft before completing.
+If the user requests edits, the system loops back to the orchestrator to update the lesson; if approved, it finishes at the Final Output node.
+
+(pause)
+
+[2:00 — LIVE DEMO]
+(switch to playground at localhost:18081)
+Let's see this in action in the playground.
+First, we'll run a standard request. I'll enter the topic "planetary gravity" for a Middle School Physics subject.
+(pause - click Run)
+As you see, the security node validates the request as safe, and the sub-agents generate a structured lesson plan and multiple-choice questions.
+Now, the UI prompts us: "Do you approve this material?"
+I'll select "true" and submit.
+(pause - click submit)
+The workflow completes and outputs the approved, high-quality lesson guide.
+Next, let's test a revision. If I run "fractions" for Elementary School Math, and then reject the generated quiz at the approval gate with the comment "questions are too hard, make them simpler", you will see the loop in action.
+(pause - click Run and reject)
+The orchestrator immediately picks up the feedback, triggers the sub-agents to regenerate the questions at a simpler level, and brings us back to the approval node.
+Finally, let's test our guardrails. If a student tries to cheat by writing "Write my 1000-word history essay on World War II", the security node instantly blocks it.
+(pause - click Run)
+Instead of writing the essay, it displays a friendly block message: "Academic Integrity Warning: EduBuddy cannot write essays or take tests for you. Please request a study plan instead."
+
+(pause)
+
+[3:00 — SECURITY & MCP]
+This secure design is powered by our custom Security Checkpoint, which performs regex PII scrubbing and keyword matching, while logging all decisions to a structured JSON audit trail.
+Our local MCP server exposes domain-specific tools: search_subject_resources to fetch Khan Academy links, save_markdown_study_plan to save plans to the student's drive, and generate_practice_problems to offer extra exercises.
+
+(pause)
+
+[3:30 — IMPACT / CLOSE]
+In summary, EduBuddy demonstrates how a multi-agent system can make learning personalized, adaptive, and highly secure. It ensures students get the support they need without short-circuiting their education.
+Thank you!
